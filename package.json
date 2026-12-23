@@ -1,6 +1,6 @@
 {
   "name": "gh-gql",
-  "version": "6.0.0",
+  "version": "6.0.1",
   "description": "GitHub GraphQL API helper for TypeScript",
   "license": "MIT",
   "homepage": "https://github.com/keindev/gh-gql#readme",
@@ -46,7 +46,7 @@
     "universal-user-agent": "^7.0.3"
   },
   "devDependencies": {
-    "@tagproject/shared-config-pkg": "^0.9.9",
+    "@tagproject/shared-config-pkg": "^0.9.10",
     "vitest": "^5.1.2"
   }
 }
