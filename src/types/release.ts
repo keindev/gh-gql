@@ -1,6 +1,6 @@
-import { Variables } from 'graphql-request';
+import type { Variables } from 'graphql-request';
 
-import { IArrayElement } from './base.js';
+import type { IArrayElement } from './base.js';
 
 export interface ILastReleaseQuery {
   repository: {

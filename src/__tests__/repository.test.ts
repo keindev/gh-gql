@@ -1,16 +1,15 @@
-// eslint-disable-next-line node/no-extraneous-import
-import { jest } from '@jest/globals';
 import { GraphQLClient } from 'graphql-request';
+import { vi, type Mocked } from 'vitest';
 
 import RepositoryQuery from '../queries/Repository.js';
 
 const defaultVariables = { repository: 'gh-gql', branch: 'master', owner: 'keindev' };
-let client: jest.Mocked<GraphQLClient>;
+let client: Mocked<GraphQLClient>;
 let query: RepositoryQuery;
 
 describe('Repository query', (): void => {
   beforeEach((): void => {
-    client = new GraphQLClient('') as jest.Mocked<GraphQLClient>;
+    client = new GraphQLClient('') as Mocked<GraphQLClient>;
     query = new RepositoryQuery(client);
   });
 
@@ -39,7 +38,7 @@ describe('Repository query', (): void => {
       },
     };
 
-    jest.spyOn(client, 'request').mockResolvedValue({ viewer: { repository } });
+    vi.spyOn(client, 'request').mockResolvedValue({ viewer: { repository } });
 
     const info = await query.getData({ ...defaultVariables });
 
@@ -49,7 +48,7 @@ describe('Repository query', (): void => {
   it('Get list', async (): Promise<void> => {
     const repositories = ['gh-gql', 'tasktree-cli', 'changelog-guru'];
 
-    jest
+    vi
       .spyOn(client, 'request')
       .mockResolvedValue({ user: { repositories: { nodes: repositories.map(name => ({ name })) } } });
 

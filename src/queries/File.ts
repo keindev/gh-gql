@@ -1,6 +1,11 @@
 import * as Documents from '../documents/file.js';
 
-import { IFileContentQuery, IFileContentQueryVariables, IFileIdQuery, IFileIdQueryVariables } from '../types/file.js';
+import type {
+    IFileContentQuery,
+    IFileContentQueryVariables,
+    IFileIdQuery,
+    IFileIdQueryVariables,
+} from '../types/file.js';
 import Query from './Query.js';
 
 export default class FileQuery extends Query {
