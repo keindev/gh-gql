@@ -1,4 +1,5 @@
-import { ClientError, GraphQLClient, Variables } from 'graphql-request';
+import { ClientError, GraphQLClient } from 'graphql-request';
+import type { Variables } from 'graphql-request';
 
 export default class Query {
   static readonly DELIMITER = '\n';
@@ -23,7 +24,8 @@ export default class Query {
         throw new Error(
           message && url
             ? `${message} (${error.response?.documentation_url}): ${error.response?.status}`
-            : `${status} response error${message ? `: ${message}` : ''}`
+            : `${status} response error${message ? `: ${message}` : ''}`,
+          { cause: error }
         );
       }
     }

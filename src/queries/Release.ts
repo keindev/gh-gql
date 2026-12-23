@@ -1,6 +1,6 @@
 import * as Documents from '../documents/release.js';
 
-import { ILastReleaseQuery, ILastReleaseQueryResult, ILastReleaseQueryVariables } from '../types/release.js';
+import type { ILastReleaseQuery, ILastReleaseQueryResult, ILastReleaseQueryVariables } from '../types/release.js';
 import Query from './Query.js';
 
 export default class ReleaseQuery extends Query {

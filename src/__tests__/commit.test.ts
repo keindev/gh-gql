@@ -1,17 +1,16 @@
-// eslint-disable-next-line node/no-extraneous-import
-import { jest } from '@jest/globals';
 import { GraphQLClient } from 'graphql-request';
+import { vi, type Mocked } from 'vitest';
 
 import CommitQuery from '../queries/Commit.js';
 
 const defaultVariables = { repository: 'gh-gql', branch: 'master', owner: 'keindev' };
 const date = new Date(0).toISOString();
-let client: jest.Mocked<GraphQLClient>;
+let client: Mocked<GraphQLClient>;
 let query: CommitQuery;
 
 describe('Commit query', (): void => {
   beforeEach((): void => {
-    client = new GraphQLClient('') as jest.Mocked<GraphQLClient>;
+    client = new GraphQLClient('') as Mocked<GraphQLClient>;
     query = new CommitQuery(client);
   });
 
@@ -36,7 +35,7 @@ describe('Commit query', (): void => {
       },
     ];
 
-    jest.spyOn(client, 'request').mockResolvedValue({
+    vi.spyOn(client, 'request').mockResolvedValue({
       repository: {
         ref: {
           target: {
@@ -59,7 +58,7 @@ describe('Commit query', (): void => {
   it('Get count', async (): Promise<void> => {
     const totalCount = 42;
 
-    jest.spyOn(client, 'request').mockResolvedValue({
+    vi.spyOn(client, 'request').mockResolvedValue({
       repository: {
         ref: {
           target: {
@@ -76,7 +75,7 @@ describe('Commit query', (): void => {
   });
 
   it('Get last commit', async (): Promise<void> => {
-    jest.spyOn(client, 'request').mockResolvedValue({
+    vi.spyOn(client, 'request').mockResolvedValue({
       repository: {
         object: {
           history: {

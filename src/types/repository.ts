@@ -1,4 +1,4 @@
-import { Variables } from 'graphql-request';
+import type { Variables } from 'graphql-request';
 
 export interface IRepositoryQuery {
   viewer: {

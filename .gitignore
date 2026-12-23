@@ -54,3 +54,35 @@ yarn-error.log*
 /.vscode/
 
 # !ignorefile-merge block-close @tagproject/vscode-shared-config
+
+# !ignorefile-merge block-open @tagproject/shared-config-pkg
+# ---------------------------------------------------------------
+# This block generated automatically
+# @see https://www.npmjs.com/package/ignorefile-merge
+# ---------------------------------------------------------------
+
+**/tsconfig.*
+# *.log
+# *.pid
+# *.pid.lock
+# *.seed
+# *.tgz
+.editorconfig
+# .env
+.env.*
+!.env.example
+.eslintcache
+.eslint.*
+# .eslintrc
+.husky
+.prettierignore
+.prettierrc
+.vscode
+# coverage
+dist
+# logs
+node_modules
+vite.config.ts
+vitest.config.ts
+
+# !ignorefile-merge block-close @tagproject/shared-config-pkg
